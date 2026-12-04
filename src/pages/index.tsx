@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles, Target, type LucideIcon } from "lucide-react";
+import { ArrowRight, Sparkles, Sprout, Target, type LucideIcon } from "lucide-react";
 import { NavBar } from "@/shared/ui/NavBar";
 import { GlassCard } from "@/shared/ui/GlassCard";
 
@@ -19,6 +19,14 @@ const ENTRIES: Entry[] = [
     subtitle: "17가지 방법 종합",
     description:
       "고대 달력부터 현대 수비학까지, 서로 다른 관점을 AI가 조합해 성별을 판별합니다.",
+  },
+  {
+    href: "/implantation",
+    icon: Sprout,
+    title: "착상일 예측",
+    subtitle: "이식·착상일로 종합",
+    description:
+      "시험관 이식일이나 착상일만 알면, 수정일을 거꾸로 계산해 여러 예측법을 한 번에 돌려봐요.",
   },
   {
     href: "/planner",
@@ -45,7 +53,7 @@ export default function HomePage() {
             어떻게 시작할까요?
           </h1>
           <p className="mt-4 text-sm leading-loose text-fg-muted">
-            두 가지 방식 중 하나를 선택하세요. 개별 예측법은 상단 <strong className="font-medium text-fg">전체</strong> 메뉴에서 바로 이용할 수 있습니다.
+            세 가지 방식 중 하나를 선택하세요. 개별 예측법은 상단 <strong className="font-medium text-fg">전체</strong> 메뉴에서 바로 이용할 수 있습니다.
           </p>
         </div>
 

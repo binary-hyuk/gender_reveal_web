@@ -482,8 +482,10 @@ function runAllMethods(
  * 임신 추정일 기간에 대해 runAllMethods를 각 날짜별로 실행하고,
  * 삼각 가중치로 각 방법별 gender를 합산. 최종 per-method gender로
  * boy/girl score를 다시 계산한다.
+ *
+ * implantation-predict(착상일 종합 예측)에서도 재사용하므로 export.
  */
-function runAllMethodsOverRange(
+export function runAllMethodsOverRange(
   motherBirth: Date,
   startIso: string,
   endIso: string,

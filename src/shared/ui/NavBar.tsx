@@ -21,6 +21,7 @@ import {
   Scale,
   Wheat,
   Clover,
+  Sprout,
   type LucideIcon,
 } from "lucide-react";
 
@@ -37,6 +38,12 @@ const PRIMARY: NavItem[] = [
 ];
 
 const GROUPS: { title: string; items: NavItem[] }[] = [
+  {
+    title: "종합",
+    items: [
+      { href: "/implantation", icon: Sprout, label: "착상일 종합" },
+    ],
+  },
   {
     title: "동양",
     items: [

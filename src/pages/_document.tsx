@@ -20,10 +20,14 @@ export default function Document() {
         <meta property="og:locale" content="ko_KR" />
         <meta name="twitter:card" content="summary" />
 
-        {/* Pretendard 폰트 */}
-        <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+        {/* Pretendard 폰트
+            crossOrigin: 이미지 저장(html-to-image)이 이 CSS의 @font-face 를 읽어 캡처 이미지에 폰트를 넣는다.
+            CORS 모드가 아니면 cssRules 접근이 SecurityError 로 막혀 console.error 가 찍히고,
+            개발 모드에선 그게 Next 에러 오버레이로 뜬다. */}
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
+          crossOrigin="anonymous"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
 
