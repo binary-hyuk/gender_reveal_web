@@ -13,13 +13,26 @@ const MESSAGES = [
   "최종 예측 생성 중",
 ];
 
-export function AiPredictLoading() {
+interface Props {
+  /** 순환 표시할 진행 메시지 (기본: AI 종합 예측용) */
+  messages?: string[];
+  /** 스피너 가운데 이모지 */
+  icon?: string;
+  /** 하단 안내 문구 */
+  caption?: string;
+}
+
+export function AiPredictLoading({
+  messages = MESSAGES,
+  icon = "🤖",
+  caption = "6가지 예측 방법을 종합하고 있어요",
+}: Props = {}) {
   const [msgIdx, setMsgIdx] = useState(0);
   const [dots, setDots] = useState(".");
 
   useEffect(() => {
     const msgTimer = setInterval(() => {
-      setMsgIdx((i) => (i + 1) % MESSAGES.length);
+      setMsgIdx((i) => (i + 1) % messages.length);
     }, 600);
     const dotsTimer = setInterval(() => {
       setDots((d) => (d.length >= 3 ? "." : d + "."));
@@ -28,7 +41,7 @@ export function AiPredictLoading() {
       clearInterval(msgTimer);
       clearInterval(dotsTimer);
     };
-  }, []);
+  }, [messages.length]);
 
   return (
     <div className="flex w-full max-w-sm flex-col items-center gap-8 py-8">
@@ -50,7 +63,7 @@ export function AiPredictLoading() {
         />
         {/* 가운데 아이콘 */}
         <div className="absolute inset-0 flex items-center justify-center text-4xl">
-          🤖
+          {icon}
         </div>
       </div>
 
@@ -61,7 +74,7 @@ export function AiPredictLoading() {
         </p>
         <div className="min-h-[1.5rem]">
           <p className="text-sm text-purple-500 font-medium animate-pulse">
-            {MESSAGES[msgIdx]}
+            {messages[msgIdx % messages.length]}
           </p>
         </div>
       </div>
@@ -80,7 +93,7 @@ export function AiPredictLoading() {
       </div>
 
       <p className="text-xs text-gray-400">
-        6가지 예측 방법을 종합하고 있어요
+        {caption}
       </p>
 
       <style>{`
